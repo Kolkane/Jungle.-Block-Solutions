@@ -1,13 +1,14 @@
+import LegalShell from "@/components/LegalShell";
+
 export const metadata = {
   title: "Politique de confidentialité",
+  alternates: { canonical: "/confidentialite" },
   description: "Politique de confidentialité de Jungle.Block Solutions : aucune donnée personnelle collectée.",
 };
 
 export default function Confidentialite() {
   return (
-    <main className="max-w-3xl mx-auto px-6 py-20 text-white">
-      <h1 className="text-3xl font-bold mb-8">Politique de confidentialité</h1>
-      <div className="space-y-6 text-gray-300 text-sm leading-relaxed">
+    <LegalShell title="Politique de confidentialité">
         <section>
           <h2 className="text-white font-semibold text-base mb-2">Responsable du traitement</h2>
           <p>Vincent Raymond Jacques Fournier · Jungle.Block Solutions<br/>
@@ -26,7 +27,6 @@ export default function Confidentialite() {
           <h2 className="text-white font-semibold text-base mb-2">Vos droits</h2>
           <p>Conformément au RGPD, vous disposez d&apos;un droit d&apos;accès, de rectification et de suppression de vos données. Pour exercer ces droits : fnr.vincent.pro@gmail.com</p>
         </section>
-      </div>
-    </main>
+    </LegalShell>
   )
 }

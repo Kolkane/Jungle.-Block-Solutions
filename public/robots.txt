@@ -68,4 +68,4 @@ Allow: /
 User-agent: Timpibot
 Allow: /
 
-Sitemap: https://jungleblocksolutions.com/sitemap.xml
+Sitemap: https://www.jungleblocksolutions.com/sitemap.xml

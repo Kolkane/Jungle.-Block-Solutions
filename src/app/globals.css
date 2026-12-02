@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+@theme inline {
+  /* Poppins (chargée par next/font dans layout.tsx) pour les titres ; le texte courant reste sur la pile système. */
+  --font-display: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+}
+
 :root {
   --jbs-blue: 218 88% 54%; /* #2563EB-ish */
   --jbs-yellow: 45 93% 58%; /* #FBBF24-ish */
@@ -10,38 +15,91 @@ body {
   height: 100%;
 }
 
-body {
-  /* Continuous background (avoid “cut” between sections) */
+html {
+  background: #050816;
+  scroll-behavior: smooth;
+}
+
+/* Fond continu (pas de coupure entre les sections), peint une fois sur un calque fixe :
+   background-attachment: fixed redessinait le dégradé à chaque défilement et s'étirait sur iOS. */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100lvh;
+  z-index: -20;
+  pointer-events: none;
   background: radial-gradient(1200px 700px at 70% 10%, rgba(37, 99, 235, 0.22), transparent 55%),
     radial-gradient(900px 600px at 15% 25%, rgba(251, 191, 36, 0.14), transparent 55%),
     radial-gradient(900px 600px at 80% 85%, rgba(37, 99, 235, 0.18), transparent 55%),
     linear-gradient(to bottom, #050816, #070a18 40%, #050816);
-  background-attachment: fixed;
 }
 
-/* Subtle SaaS-style section dividers */
-.section-divider {
-  position: relative;
-}
-.section-divider:before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: -1px;
-  width: min(980px, calc(100% - 48px));
-  transform: translateX(-50%);
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent);
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+
+  /* Repère de navigation au clavier, absent jusque-là. */
+  :focus-visible {
+    outline: 2px solid hsl(var(--jbs-yellow));
+    outline-offset: 3px;
+  }
 }
 
-/* Glass hover */
-.glass-hover {
-  transition: transform 200ms ease, background-color 200ms ease, border-color 200ms ease;
+/* Entrée du héros en CSS : visible dès le premier rendu, sans attendre le JavaScript. */
+@keyframes hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
-.glass-hover:hover {
-  transform: translateY(-2px);
-  background-color: rgba(255, 255, 255, 0.07);
-  border-color: rgba(255, 255, 255, 0.16);
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.hero-in {
+  animation: hero-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--d, 0s);
+}
+.hero-fade {
+  animation: hero-fade 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--d, 0s);
+}
+
+/* Cartes : léger soulèvement au survol. */
+.lift {
+  transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1), border-color 250ms ease;
+}
+.lift:hover {
+  transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-in,
+  .hero-fade {
+    animation: none;
+  }
+  .lift,
+  .lift:hover {
+    transition: none;
+    transform: none;
+  }
 }
 
 ::selection {
