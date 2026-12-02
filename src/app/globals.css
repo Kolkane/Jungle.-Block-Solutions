@@ -5,9 +5,22 @@
   --font-display: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
 }
 
+/* Propriétés animables : l'angle du liseré des bulles, le compteur des chiffres du héros. */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@property --n {
+  syntax: "<integer>";
+  initial-value: 0;
+  inherits: false;
+}
+
 :root {
   --jbs-blue: 218 88% 54%; /* #2563EB-ish */
   --jbs-yellow: 45 93% 58%; /* #FBBF24-ish */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html,
@@ -44,18 +57,20 @@ body::before {
     font-family: var(--font-display);
   }
 
-  /* Repère de navigation au clavier, absent jusque-là. */
+  /* Repère de navigation au clavier. */
   :focus-visible {
     outline: 2px solid hsl(var(--jbs-yellow));
     outline-offset: 3px;
   }
 }
 
-/* Entrée du héros en CSS : visible dès le premier rendu, sans attendre le JavaScript. */
+/* ───────────────  Héros : entrées  ─────────────── */
+
+/* Le reste du héros entre en fondu, en CSS : rien n'attend le JavaScript. */
 @keyframes hero-in {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -70,35 +85,390 @@ body::before {
     opacity: 1;
   }
 }
+/* Le titre fait sa mise au point, ligne après ligne. Il part d'une opacité non nulle :
+   il compte donc comme affiché dès la première image. */
+@keyframes focus-in {
+  from {
+    opacity: 0.2;
+    filter: blur(14px);
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
 .hero-in {
-  animation: hero-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hero-in 0.8s var(--ease) both;
   animation-delay: var(--d, 0s);
 }
 .hero-fade {
-  animation: hero-fade 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: hero-fade 1.4s var(--ease) both;
+  animation-delay: var(--d, 0s);
+}
+.focus-in {
+  display: block;
+  animation: focus-in 0.95s var(--ease) both;
   animation-delay: var(--d, 0s);
 }
 
-/* Cartes : léger soulèvement au survol. */
+/* Reflet qui traverse la seconde partie du titre, de temps en temps. */
+@keyframes sheen {
+  0%,
+  55% {
+    background-position: 130% 0;
+  }
+  100% {
+    background-position: -30% 0;
+  }
+}
+.title-sheen {
+  background-image: linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0.66) 0%,
+    rgba(255, 255, 255, 0.66) 42%,
+    #ffffff 50%,
+    rgba(255, 255, 255, 0.66) 58%,
+    rgba(255, 255, 255, 0.66) 100%
+  );
+  background-size: 260% 100%;
+  background-position: 130% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sheen 7s ease-in-out 1.6s infinite;
+}
+
+/* ───────────────  Héros : fond vivant  ─────────────── */
+
+/* Halos qui dérivent lentement. */
+@keyframes drift-a {
+  from {
+    transform: translate(-50%, 0) scale(1);
+  }
+  to {
+    transform: translate(-42%, 36px) scale(1.12);
+  }
+}
+@keyframes drift-b {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(-70px, -30px) scale(1.18);
+  }
+}
+.halo-a {
+  animation: drift-a 16s ease-in-out infinite alternate;
+}
+.halo-b {
+  animation: drift-b 21s ease-in-out infinite alternate;
+}
+
+/* Signaux qui courent le long des lignes de la grille. */
+@keyframes run-x {
+  from {
+    transform: translateX(-30vw);
+    opacity: 0;
+  }
+  12%,
+  88% {
+    opacity: 1;
+  }
+  to {
+    transform: translateX(105vw);
+    opacity: 0;
+  }
+}
+@keyframes run-y {
+  from {
+    transform: translateY(-260px);
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(760px);
+    opacity: 0;
+  }
+}
+.beam-x {
+  position: absolute;
+  left: 0;
+  height: 1px;
+  width: 22vw;
+  min-width: 180px;
+  background: linear-gradient(90deg, transparent, var(--c, hsla(218, 88%, 66%, 0.9)), transparent);
+  animation: run-x var(--t, 9s) linear var(--d, 0s) infinite both;
+}
+.beam-y {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 220px;
+  background: linear-gradient(180deg, transparent, var(--c, hsla(218, 88%, 66%, 0.9)), transparent);
+  animation: run-y var(--t, 8s) linear var(--d, 0s) infinite both;
+}
+
+/* ───────────────  Bulles  ─────────────── */
+
+.bubble {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 30px -12px rgba(37, 99, 235, 0.55);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+/* Liseré lumineux qui fait le tour de la bulle (à la place de l'ancien point clignotant). */
+@keyframes spin-angle {
+  to {
+    --angle: 360deg;
+  }
+}
+.bubble-live::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--angle),
+    transparent 0deg,
+    transparent 200deg,
+    hsla(218, 88%, 66%, 0.9) 262deg,
+    #ffffff 300deg,
+    hsl(var(--jbs-yellow)) 330deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: spin-angle 5.5s linear infinite;
+  pointer-events: none;
+}
+/* Les trois mots s'éclairent l'un après l'autre : audit, puis stratégie, puis IA sur-mesure. */
+@keyframes word-lit {
+  0%,
+  100% {
+    color: rgba(255, 255, 255, 0.62);
+  }
+  12%,
+  30% {
+    color: #ffffff;
+    text-shadow: 0 0 18px rgba(251, 191, 36, 0.55);
+  }
+  45% {
+    color: rgba(255, 255, 255, 0.62);
+    text-shadow: none;
+  }
+}
+.word-lit {
+  color: rgba(255, 255, 255, 0.62);
+  animation: word-lit 6.6s ease-in-out var(--d, 0s) infinite;
+}
+
+/* ───────────────  Cartes : lumière sous le curseur  ─────────────── */
+
+/* --mx et --my sont posés par PointerEffects sur la carte survolée. */
+.spot {
+  position: relative;
+  isolation: isolate;
+}
+.spot::before,
+.spot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 350ms ease;
+}
+/* Nappe de lumière dans la carte. */
+.spot::before {
+  z-index: -1;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), rgba(96, 148, 255, 0.13), transparent 60%);
+}
+/* Bord qui s'allume près du curseur. */
+.spot::after {
+  padding: 1px;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(251, 191, 36, 0.75), rgba(96, 148, 255, 0.45) 45%, transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.spot:hover::before,
+.spot:hover::after,
+.spot:focus-visible::before,
+.spot:focus-visible::after {
+  opacity: 1;
+}
+
+/* Léger soulèvement au survol. */
 .lift {
-  transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1), border-color 250ms ease;
+  transition: transform 300ms var(--ease), border-color 300ms ease, box-shadow 300ms ease;
 }
 .lift:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
+  box-shadow: 0 24px 60px -30px rgba(37, 99, 235, 0.7);
 }
+
+/* Grille du héros éclairée sous le curseur. */
+.hero-lens {
+  opacity: 0;
+  transition: opacity 500ms ease;
+  -webkit-mask-image: radial-gradient(260px circle at var(--mx, 50%) var(--my, 30%), #000, transparent 70%);
+  mask-image: radial-gradient(260px circle at var(--mx, 50%) var(--my, 30%), #000, transparent 70%);
+}
+[data-spot="hero"]:hover .hero-lens {
+  opacity: 1;
+}
+
+/* ───────────────  Boutons  ─────────────── */
+
+/* Bouton principal : reflet qui passe au survol, halo qui respire doucement. */
+@keyframes breathe {
+  0%,
+  100% {
+    box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.4), 0 18px 50px -18px rgba(251, 191, 36, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.55), 0 22px 70px -14px rgba(251, 191, 36, 0.85);
+  }
+}
+.cta {
+  position: relative;
+  overflow: hidden;
+  transition: transform 200ms var(--ease), filter 200ms ease;
+}
+.cta::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 45%;
+  transform: skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transition: left 0s;
+  pointer-events: none;
+}
+.cta:hover {
+  transform: translateY(-1px);
+}
+.cta:hover::after {
+  left: 120%;
+  transition: left 650ms var(--ease);
+}
+.cta:active {
+  transform: translateY(0) scale(0.985);
+}
+.cta-breathe {
+  animation: breathe 3.6s ease-in-out infinite;
+}
+
+/* ───────────────  Chiffres qui comptent  ─────────────── */
+
+@keyframes count-to {
+  from {
+    --n: 0;
+  }
+  to {
+    --n: var(--to);
+  }
+}
+.count {
+  counter-reset: n var(--n);
+  animation: count-to 1.6s var(--ease) var(--d, 0.5s) both;
+  font-variant-numeric: tabular-nums;
+}
+.count::after {
+  content: counter(n);
+}
+
+/* ───────────────  Ruban des réalisations  ─────────────── */
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  overflow: hidden;
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* ───────────────  Questions fréquentes  ─────────────── */
+
+.faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 350ms var(--ease);
+}
+.faq-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.faq-panel > div {
+  overflow: hidden;
+}
+
+/* ───────────────  Mouvement réduit  ─────────────── */
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .hero-in,
-  .hero-fade {
+  .hero-fade,
+  .focus-in,
+  .title-sheen,
+  .halo-a,
+  .halo-b,
+  .bubble-live::before,
+  .word-lit,
+  .cta-breathe,
+  .count,
+  .marquee-track {
     animation: none;
   }
+  .beam-x,
+  .beam-y {
+    display: none;
+  }
+  .title-sheen {
+    background-position: 50% 0;
+  }
+  .word-lit {
+    color: rgba(255, 255, 255, 0.85);
+  }
+  .count {
+    --n: var(--to);
+  }
   .lift,
-  .lift:hover {
+  .lift:hover,
+  .cta,
+  .cta:hover {
     transition: none;
     transform: none;
+  }
+  .faq-panel {
+    transition: none;
   }
 }
 
