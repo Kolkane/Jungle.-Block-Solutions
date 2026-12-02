@@ -164,19 +164,10 @@ function Pillar({ word, fact }: { word: string; fact: string }) {
 
 /* ─────────────────────────────  TITRE DE SECTION  ───────────────────────────── */
 
-function SectionHeading({
-  eyebrow,
-  title,
-  children,
-}: {
-  eyebrow: string;
-  title: string;
-  children?: React.ReactNode;
-}) {
+function SectionHeading({ title, children }: { title: string; children?: React.ReactNode }) {
   return (
     <div className="mx-auto max-w-3xl text-center">
-      <div className="text-xs uppercase tracking-[0.22em] text-[hsl(var(--jbs-yellow))]/80">{eyebrow}</div>
-      <h2 className="mt-4 text-balance text-[1.75rem] font-medium leading-[1.15] md:text-[2.625rem]">
+      <h2 className="text-balance text-[1.75rem] font-medium leading-[1.15] md:text-[2.625rem]">
         {title}
       </h2>
       {children && (
@@ -214,7 +205,7 @@ function Methodology() {
     <section id="methode" className="relative mt-32 scroll-mt-24 md:mt-40">
       <Container>
         <MotionReveal>
-          <SectionHeading eyebrow="Méthode" title="Trois étapes. Aucune improvisation.">
+          <SectionHeading title="Trois étapes. Aucune improvisation.">
             Une démarche structurée pour transformer un besoin flou en livrable précis,
             utile, et mesurable. Vous décidez à chaque étape.
           </SectionHeading>
@@ -249,9 +240,7 @@ function StepCard({
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[hsl(var(--jbs-blue))]/40 to-transparent" />
 
       <div className="flex items-baseline justify-between">
-        <div className="font-mono text-xs tracking-[0.2em] text-[hsl(var(--jbs-yellow))]/80">
-          ÉTAPE {n}
-        </div>
+        <div className="text-sm font-medium text-[hsl(var(--jbs-yellow))]/85">Étape {n}</div>
         <div aria-hidden="true" className="font-display text-5xl font-semibold leading-none text-white/[0.06] transition group-hover:text-white/[0.10]">
           {n}
         </div>
@@ -281,7 +270,7 @@ function Values() {
     <section className="mt-32 md:mt-40">
       <Container>
         <MotionReveal>
-          <SectionHeading eyebrow="Valeurs" title="Ce qui guide chaque mission." />
+          <SectionHeading title="Ce qui guide chaque mission." />
         </MotionReveal>
 
         <MotionStagger className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -340,8 +329,8 @@ function ValueCard({
     <div className="lift relative h-full overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 backdrop-blur md:p-10">
       <div className={`pointer-events-none absolute -top-32 right-0 h-64 w-64 rounded-full bg-gradient-to-br ${accentClass} to-transparent blur-3xl`} />
 
-      <div className="text-xs uppercase tracking-[0.22em] text-white/55">{eyebrow}</div>
-      <h3 className="mt-4 text-xl font-medium md:text-[1.375rem]">{title}</h3>
+      <div className="text-sm font-medium text-white/60">{eyebrow}</div>
+      <h3 className="mt-3 text-xl font-medium md:text-[1.375rem]">{title}</h3>
       <p className="mt-5 text-sm leading-relaxed text-white/70 md:text-base">{desc}</p>
 
       <ul className="mt-7 space-y-3">
@@ -368,7 +357,7 @@ function Realizations() {
     <section id="realisations" className="mt-32 scroll-mt-24 md:mt-40">
       <Container>
         <MotionReveal>
-          <SectionHeading eyebrow="Réalisations" title="Des produits livrés, pas des slides.">
+          <SectionHeading title="Des produits livrés, pas des slides.">
             Au-delà des missions clients, j&apos;ai conçu et lancé mes propres produits.
             Voici {count} preuves concrètes de ma capacité à passer de l&apos;idée au produit en production.
           </SectionHeading>
@@ -402,9 +391,7 @@ function LinkedInBridge() {
                 <div className="grid h-10 w-10 place-items-center rounded-xl bg-[#0A66C2]/15 ring-1 ring-[#0A66C2]/40">
                   <LinkedInIcon className="h-5 w-5 text-[#70B5F9]" />
                 </div>
-                <div className="text-xs uppercase tracking-[0.22em] text-white/55">
-                  Aller plus loin
-                </div>
+                <div className="text-sm font-medium text-white/60">Aller plus loin</div>
               </div>
               <h3 className="mt-4 text-balance text-xl font-medium md:text-2xl">
                 Découvrez le détail des missions et de l&apos;expertise sur LinkedIn.
@@ -437,7 +424,7 @@ function TicketSection() {
     <section id="ticket" className="mt-32 scroll-mt-24 md:mt-40">
       <Container>
         <MotionReveal>
-          <SectionHeading eyebrow="Cadrage rapide" title="Décrivez votre besoin en 30 secondes.">
+          <SectionHeading title="Décrivez votre besoin en 30 secondes.">
             Trois questions, un ticket clair, une prochaine étape. Idéal si vous voulez
             avancer sans encore décrocher le téléphone.
           </SectionHeading>
@@ -468,10 +455,7 @@ function ContactSection() {
             <div className="pointer-events-none absolute -bottom-32 right-0 h-72 w-72 rounded-full bg-[hsl(var(--jbs-blue))]/20 blur-3xl" />
 
             <div className="relative">
-              <div className="text-xs uppercase tracking-[0.22em] text-[hsl(var(--jbs-yellow))]/80">
-                Contact
-              </div>
-              <h2 className="mt-4 text-[1.75rem] font-medium leading-[1.15] md:text-[2.625rem]">
+              <h2 className="text-[1.75rem] font-medium leading-[1.15] md:text-[2.625rem]">
                 On en discute ?
               </h2>
               <p className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-white/70">

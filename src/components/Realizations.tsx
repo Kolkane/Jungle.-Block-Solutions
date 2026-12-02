@@ -196,9 +196,7 @@ function ProductCard({ name, tag, line, desc, href, metric, accent }: Product) {
         {metric ? (
           <div>
             <div className="font-display text-[1.375rem] font-medium">{metric.value}</div>
-            <div className="mt-1 text-[11px] uppercase tracking-wide text-white/55">
-              {metric.label}
-            </div>
+            <div className="mt-1 text-xs text-white/55">{metric.label}</div>
           </div>
         ) : (
           <div />
