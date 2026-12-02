@@ -6,9 +6,9 @@
 
 - **Nom** : Jungle.Block Solutions
 - **Dirigeant** : Vincent Fournier
-- **Statut** : Société française, SIRET 99521609000010
+- **Statut** : Entreprise individuelle française, SIRET 99521609000010
 - **Localisation** : Bayonne (Nouvelle-Aquitaine), France
-- **Site** : https://jungleblocksolutions.com
+- **Site** : https://www.jungleblocksolutions.com
 - **Contact** : fnr.vincent.pro@gmail.com
 - **LinkedIn** : https://www.linkedin.com/company/jungle-block-solutions
 - **Téléphone** : 06 81 28 54 33
@@ -44,6 +44,26 @@ Conception et livraison de la solution sur-mesure : IA, automatisation, produit 
 - **Conseil stratégique** : roadmap produit, priorisation, cadrage de projets, due diligence technique.
 
 ## Cas concrets (produits propres lancés)
+
+### CuiBono
+- Site : https://www.cuibono.io
+- Qui prend le contrôle des PME de votre marché, et depuis quand. Chaque fait avec sa pièce BODACC ou RNE. Édité par Jungle.Block Solutions.
+
+### Scanotop
+- Site : https://scanotop.fr
+- Prospection toiture par zone : toitures plates et sombres mesurées sur données IGN, occupant, propriétaire probable et numéro, en liste de travail. Un service Imbrin.
+
+### Imbrin
+- Site : https://imbrin.fr
+- Origination de cibles pour cabinets M&A. Détection de signaux de transmission sur les PME françaises, dossiers sourcés et vérifiés avant livraison. Imbrin est une marque de Jungle.Block Solutions.
+
+### Rekovly
+- Site : https://www.rekovly.com
+- Premier agent IA de recouvrement pour TPE/PME. Marc, chargé de recouvrement virtuel, relance les clients en retard 24/7 par email, SMS et courrier recommandé. Compatible Pennylane, Sellsy, Tiime, Axonaut.
+
+### Bastien
+- Site : https://www.veillor.fr
+- Collaborateur IA pour cabinets d'experts-comptables. Surveille la santé financière des clients PME via les FEC, détecte les difficultés 6 à 12 mois en avance, livre chaque lundi un rapport avec emails pré-rédigés.
 
 ### Agentable
 - Site : https://agentable.fr
