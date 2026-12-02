@@ -2,8 +2,12 @@ import Link from "next/link";
 import Brand from "@/components/Brand";
 import Container from "@/components/Container";
 import ChatTicket from "@/components/ChatTicket";
+import Faq, { type FaqItem } from "@/components/Faq";
 import HeroBackdrop from "@/components/HeroBackdrop";
+import PointerEffects from "@/components/PointerEffects";
 import RealizationsCarousel from "@/components/Realizations";
+import StepsRail from "@/components/StepsRail";
+import StickyCta from "@/components/StickyCta";
 import { PRODUCTS } from "@/components/products";
 import { MotionReveal, MotionStagger, MotionItem } from "@/components/MotionReveal";
 
@@ -16,19 +20,34 @@ const IMBRIN_URL = "https://imbrin.fr";
 const SCANOTOP_URL = "https://scanotop.fr";
 const CUIBONO_JURIDIQUE = "https://www.cuibono.io/juridique";
 
+/* Styles de boutons partagés (les effets .cta et .cta-breathe sont dans globals.css). */
+const BTN_PRIMARY =
+  "cta inline-flex items-center justify-center gap-2 rounded-xl bg-[hsl(var(--jbs-yellow))] px-6 py-3.5 text-sm font-semibold text-black shadow-[0_0_0_1px_rgba(251,191,36,0.4),0_20px_60px_-20px_rgba(251,191,36,0.5)]";
+const BTN_GHOST =
+  "cta inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3.5 text-sm font-medium text-white/90 backdrop-blur hover:bg-white/10";
+const CARD =
+  "spot lift relative h-full overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.02] backdrop-blur";
+
+/* Variable CSS passée en style (retard d'animation, cible d'un compteur). */
+const v = (vars: Record<string, string | number>) => vars as React.CSSProperties;
+
 export default function Home() {
   return (
     <div>
+      <PointerEffects />
       <SiteHeader />
       <main>
         <Hero />
+        <Services />
         <Methodology />
         <Values />
         <Realizations />
         <LinkedInBridge />
+        <FaqSection />
         <TicketSection />
         <ContactSection />
       </main>
+      <StickyCta phoneHref={PHONE_HREF} phoneLabel={PHONE_DISPLAY} />
     </div>
   );
 }
@@ -51,30 +70,91 @@ function LinkedInIcon({ className }: { className: string }) {
   );
 }
 
+/* Icônes au trait, même graisse partout. */
+function Icon({ children, className = "h-5 w-5" }: { children: React.ReactNode; className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {children}
+    </svg>
+  );
+}
+const ICONS = {
+  bolt: <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z" />,
+  clock: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </>
+  ),
+  cube: (
+    <>
+      <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
+      <path d="M12 12l8-4.5M12 12L4 7.5M12 12v9" />
+    </>
+  ),
+  search: (
+    <>
+      <circle cx="11" cy="11" r="7" />
+      <path d="M21 21l-4.3-4.3M8 11h6M11 8v6" />
+    </>
+  ),
+  sparkles: (
+    <>
+      <path d="M11 3l2 5.5L18.5 10 13 12l-2 5.5L9 12 3.5 10 9 8.5 11 3z" />
+      <path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z" />
+    </>
+  ),
+  flow: (
+    <>
+      <rect x="3" y="3" width="7" height="7" rx="1.5" />
+      <rect x="14" y="14" width="7" height="7" rx="1.5" />
+      <path d="M6.5 10v4.5A2.5 2.5 0 009 17h5M17.5 14V9.5A2.5 2.5 0 0015 7h-5" />
+    </>
+  ),
+  radar: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="12" cy="12" r="5" />
+      <path d="M12 12l6.2-6.2" />
+      <circle cx="12" cy="12" r="1" fill="currentColor" />
+    </>
+  ),
+  layers: (
+    <>
+      <path d="M12 3l9 5-9 5-9-5 9-5z" />
+      <path d="M3 12.5l9 5 9-5M3 17l9 5 9-5" />
+    </>
+  ),
+  arrow: <path d="M5 12h14M13 6l6 6-6 6" />,
+};
+
 /* ─────────────────────────────  HEADER  ───────────────────────────── */
 
 function SiteHeader() {
-  const navLink = "hidden rounded-xl px-3 py-2 text-sm text-white/70 transition hover:text-white md:inline-block";
+  const navLink = "rounded-xl px-3 py-2 text-sm text-white/70 transition hover:text-white";
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-black/40 backdrop-blur-xl">
       <Container>
         <div className="flex items-center justify-between gap-3 py-3.5">
           <Brand />
           <nav aria-label="Navigation principale" className="flex flex-none items-center gap-2">
-            <a href="#methode" className={navLink}>
+            <a href="#services" className={`hidden lg:inline-block ${navLink}`}>
+              Services
+            </a>
+            <a href="#methode" className={`hidden md:inline-block ${navLink}`}>
               Méthode
             </a>
-            <a href="#realisations" className={navLink}>
+            <a href="#realisations" className={`hidden md:inline-block ${navLink}`}>
               Réalisations
             </a>
-            <a href="#contact" className={navLink}>
+            <a href="#contact" className={`hidden md:inline-block ${navLink}`}>
               Contact
             </a>
             {/* Sur mobile le numéro ne tient pas à côté du nom : « Appeler », puis l'icône seule sous 380 px. */}
             <a
               href={PHONE_HREF}
               aria-label={`Appeler le ${PHONE_DISPLAY}`}
-              className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-[hsl(var(--jbs-yellow))] px-3.5 py-2 text-sm font-semibold text-black transition hover:brightness-95 sm:px-4"
+              className="cta inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-[hsl(var(--jbs-yellow))] px-3.5 py-2 text-sm font-semibold text-black sm:px-4"
             >
               <PhoneIcon />
               <span className="max-[379px]:hidden sm:hidden">Appeler</span>
@@ -89,91 +169,239 @@ function SiteHeader() {
 
 /* ─────────────────────────────  HERO  ───────────────────────────── */
 
-/* Le titre s'affiche tout de suite (c'est le plus grand élément de l'écran) ; le reste entre en fondu, en CSS. */
+/* Tout le mouvement du héros est en CSS : la bulle, le titre qui fait sa mise au point, les signaux de la grille.
+   Rien n'attend le JavaScript, sauf la lumière sous le curseur (PointerEffects). */
 function Hero() {
+  const count = PRODUCTS.length;
   return (
-    <section className="relative pt-16 md:pt-24">
+    <section data-spot="hero" className="relative pt-12 md:pt-20">
       <HeroBackdrop />
       <Container>
         <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
-          <h1 className="text-[clamp(1.75rem,8.2vw,2.5rem)] font-medium leading-[1.1] sm:text-[min(3.75rem,calc((100vw-3rem)/13.4))]">
-            Des solutions <span className="whitespace-nowrap">sur-mesure</span>
-            <br />
-            <span className="text-white/70">
-              pour décider mieux, <br className="hidden sm:block" />
-              livrer plus vite.
+          {/* La bulle : les trois temps de l'offre, qui s'éclairent tour à tour, sous un liseré de lumière. */}
+          <p className="hero-in bubble bubble-live gap-2.5 px-4 py-2 text-[13px] font-medium sm:gap-3.5 sm:px-5 sm:py-2.5 sm:text-sm">
+            <span className="word-lit" style={v({ "--d": "0.8s" })}>
+              Audit
+            </span>
+            <BubbleDot />
+            <span className="word-lit" style={v({ "--d": "3s" })}>
+              Stratégie
+            </span>
+            <BubbleDot />
+            <span className="word-lit" style={v({ "--d": "5.2s" })}>
+              IA sur-mesure
+            </span>
+          </p>
+
+          <h1 className="mt-7 text-[clamp(1.75rem,8.2vw,2.5rem)] font-medium leading-[1.1] sm:text-[min(3.75rem,calc((100vw-3rem)/13.4))]">
+            <span className="focus-in">
+              Des solutions <span className="whitespace-nowrap">sur-mesure</span>
+            </span>{" "}
+            <span className="focus-in" style={v({ "--d": "0.1s" })}>
+              <span className="title-sheen">pour décider mieux,</span>
+            </span>{" "}
+            <span className="focus-in" style={v({ "--d": "0.2s" })}>
+              <span className="title-sheen">livrer plus vite.</span>
             </span>
           </h1>
 
-          <p
-            className="hero-in mt-6 max-w-2xl text-pretty text-base leading-relaxed text-white/65 md:text-lg"
-            style={{ ["--d" as string]: "0.1s" }}
-          >
+          <p className="hero-in mt-6 max-w-2xl text-pretty text-base leading-relaxed text-white/65 md:text-lg" style={v({ "--d": "0.3s" })}>
             J&apos;audite votre activité, j&apos;identifie les leviers d&apos;impact, puis je conçois
             et déploie la solution stratégique ou technologique qui résout votre problème.
             Aucun template, uniquement de l&apos;ingénierie sur-mesure.
           </p>
 
-          <div
-            className="hero-in mt-9 flex flex-wrap items-center justify-center gap-3"
-            style={{ ["--d" as string]: "0.2s" }}
-          >
-            <a
-              href={PHONE_HREF}
-              className="inline-flex items-center gap-2 rounded-xl bg-[hsl(var(--jbs-yellow))] px-6 py-3 text-sm font-semibold text-black shadow-[0_0_0_1px_rgba(251,191,36,0.4),0_20px_60px_-20px_rgba(251,191,36,0.5)] transition hover:brightness-95"
-            >
+          <div id="hero-cta" className="hero-in mt-9 flex flex-wrap items-center justify-center gap-3" style={v({ "--d": "0.4s" })}>
+            <a href={PHONE_HREF} className={`${BTN_PRIMARY} cta-breathe`}>
               <PhoneIcon />
               Appeler : {PHONE_DISPLAY}
             </a>
-            <a
-              href="#methode"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-sm font-medium text-white/85 backdrop-blur transition hover:bg-white/10"
-            >
-              Voir la méthode
+            <a href="#ticket" className={`group ${BTN_GHOST}`}>
+              Décrire mon besoin en 30 s
+              <Icon className="h-4 w-4 transition-transform group-hover:translate-x-0.5">{ICONS.arrow}</Icon>
             </a>
           </div>
+          <p className="hero-in mt-4 text-sm text-white/55" style={v({ "--d": "0.48s" })}>
+            30 min d&apos;audit offertes, sans engagement.
+          </p>
 
-          {/* Audit, Stratégie, IA sur-mesure : les trois temps de l'offre, chacun avec son repère chiffré. */}
-          <div
-            className="hero-in mt-14 w-full rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur md:mt-16"
-            style={{ ["--d" as string]: "0.3s" }}
+          {/* Trois repères, chacun dans sa bulle ; les chiffres comptent à l'arrivée. */}
+          <ul className="hero-in mt-12 grid w-full grid-cols-1 gap-3 sm:grid-cols-3 md:mt-14" style={v({ "--d": "0.58s" })}>
+            <Kpi icon={ICONS.bolt} label="Premier livrable">
+              <Count to={72} /> h à <Count to={7} /> j
+            </Kpi>
+            <Kpi icon={ICONS.clock} label="Audit stratégique">
+              <Count to={30} /> min offertes
+            </Kpi>
+            <Kpi icon={ICONS.cube} label="Conçus et lancés">
+              <Count to={count} /> produits
+            </Kpi>
+          </ul>
+
+          {/* Ruban des réalisations : les noms défilent, un clic mène aux cartes. */}
+          <a
+            href="#realisations"
+            aria-label={`Voir les ${count} réalisations`}
+            className="hero-in marquee mt-9 block w-full py-2"
+            style={v({ "--d": "0.7s" })}
           >
-            <dl className="grid grid-cols-1 divide-y divide-white/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-              <Pillar word="Audit" fact="30 min offerts" />
-              <Pillar word="Stratégie" fact="Leviers d'impact priorisés" />
-              <Pillar word="IA sur-mesure" fact="Premier livrable en 72 h à 7 j" />
-            </dl>
-          </div>
+            <div className="marquee-track">
+              {[0, 1].map((k) => (
+                <ul key={k} aria-hidden="true" className="flex flex-none items-center">
+                  {PRODUCTS.map((p) => (
+                    <li key={p.name} className="flex items-center font-display text-base font-medium text-white/40 transition-colors hover:text-white/80 md:text-lg">
+                      <span className="px-6 md:px-8">{p.name}</span>
+                      <span className="h-1.5 w-1.5 rotate-45 bg-[hsl(var(--jbs-yellow))]/60" />
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </a>
         </div>
       </Container>
     </section>
   );
 }
 
-function Pillar({ word, fact }: { word: string; fact: string }) {
+function BubbleDot() {
+  return <span aria-hidden="true" className="h-1 w-1 flex-none rounded-full bg-[hsl(var(--jbs-yellow))]" />;
+}
+
+/* Chiffre qui compte jusqu'à sa valeur (CSS seul) ; la valeur réelle reste dans le texte pour les lecteurs d'écran. */
+function Count({ to }: { to: number }) {
   return (
-    <div className="px-5 py-5 text-center sm:py-6 md:py-7">
-      <dt className="font-display text-[1.375rem] font-medium md:text-[1.625rem]">
-        <span aria-hidden="true" className="mx-auto mb-3.5 block h-px w-7 bg-[hsl(var(--jbs-yellow))]" />
-        {word}
-      </dt>
-      <dd className="mt-1.5 text-sm text-white/60">{fact}</dd>
-    </div>
+    <>
+      <span className="sr-only">{to}</span>
+      <span aria-hidden="true" className="count" style={v({ "--to": to, "--d": "0.9s" })} />
+    </>
+  );
+}
+
+function Kpi({ icon, label, children }: { icon: React.ReactNode; label: string; children: React.ReactNode }) {
+  return (
+    <li
+      data-spot
+      className="spot lift flex items-center gap-4 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.08] to-white/[0.02] px-5 py-4 text-left backdrop-blur sm:flex-col sm:gap-3.5 sm:px-4 sm:py-6 sm:text-center"
+    >
+      <span className="grid h-11 w-11 flex-none place-items-center rounded-xl bg-[hsl(var(--jbs-yellow))]/10 text-[hsl(var(--jbs-yellow))] ring-1 ring-[hsl(var(--jbs-yellow))]/25">
+        <Icon>{icon}</Icon>
+      </span>
+      <span className="block">
+        <span className="block font-display text-xl font-medium md:text-[1.375rem]">{children}</span>
+        <span className="mt-0.5 block text-sm text-white/55">{label}</span>
+      </span>
+    </li>
   );
 }
 
 /* ─────────────────────────────  TITRE DE SECTION  ───────────────────────────── */
 
-function SectionHeading({ title, children }: { title: string; children?: React.ReactNode }) {
+function SectionHeading({ label, title, children }: { label: string; title: string; children?: React.ReactNode }) {
   return (
     <div className="mx-auto max-w-3xl text-center">
-      <h2 className="text-balance text-[1.75rem] font-medium leading-[1.15] md:text-[2.625rem]">
-        {title}
-      </h2>
+      <span className="bubble px-3.5 py-1.5 text-xs font-medium text-[hsl(var(--jbs-yellow))]">{label}</span>
+      <h2 className="mt-5 text-balance text-[1.75rem] font-medium leading-[1.15] md:text-[2.625rem]">{title}</h2>
       {children && (
         <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-white/65">{children}</p>
       )}
     </div>
+  );
+}
+
+/* ─────────────────────────────  SERVICES  ───────────────────────────── */
+
+/* Garde « sur-mesure » d'un seul tenant quand un titre passe à la ligne. */
+function keepTogether(text: string) {
+  const [before, after] = text.split("sur-mesure");
+  if (after === undefined) return text;
+  return (
+    <>
+      {before}
+      <span className="whitespace-nowrap">sur-mesure</span>
+      {after}
+    </>
+  );
+}
+
+/* Textes repris des services déclarés dans les données structurées (layout.tsx). */
+const SERVICES = [
+  {
+    icon: ICONS.search,
+    title: "Audit stratégique",
+    desc: "Immersion dans votre activité, cartographie des flux, diagnostic 360°, analyse de la stack, risques et opportunités. Un livrable qui permet de décider rapidement.",
+    tag: "Point de départ de chaque mission",
+  },
+  {
+    icon: ICONS.sparkles,
+    title: "Agent IA sur-mesure",
+    desc: "Agents conversationnels et workflows IA adaptés à votre métier : RAG, intégrations applicatives, fine-tuning si nécessaire.",
+  },
+  {
+    icon: ICONS.flow,
+    title: "Automatisation de processus",
+    desc: "Orchestration de processus, ETL/ELT, intégrations API, mix no-code et code pour fiabiliser et accélérer vos opérations.",
+  },
+  {
+    icon: ICONS.radar,
+    title: "Audit GEO",
+    desc: "Votre visibilité dans les IA génératives (ChatGPT, Claude, Perplexity, Gemini) mesurée, des recommandations actionnables, un plan d'action priorisé.",
+  },
+  {
+    icon: ICONS.layers,
+    title: "Produit digital sur-mesure",
+    desc: "Du prototype à la production : SaaS, outil interne, site premium, application web. UI/UX, base de données, IA, intégrations.",
+  },
+];
+
+function Services() {
+  return (
+    <section id="services" className="relative mt-28 scroll-mt-24 md:mt-36">
+      <Container>
+        <MotionReveal>
+          <SectionHeading label="Services" title="Ce que je prends en charge.">
+            Cinq terrains d&apos;intervention. Chaque mission commence par un audit et se juge
+            à son retour sur investissement.
+          </SectionHeading>
+        </MotionReveal>
+
+        <MotionStagger className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-6">
+          {SERVICES.map((s, i) => (
+            <MotionItem key={s.title} className={i < 2 ? "md:col-span-3" : "md:col-span-2"}>
+              <div data-spot className={`${CARD} group p-7 md:p-8`}>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="grid h-12 w-12 flex-none place-items-center rounded-2xl bg-[hsl(var(--jbs-blue))]/15 text-[#9dbcff] ring-1 ring-[hsl(var(--jbs-blue))]/35 transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3">
+                    <Icon className="h-6 w-6">{s.icon}</Icon>
+                  </span>
+                  {s.tag && (
+                    <span className="bubble px-3 py-1 text-[11px] font-medium text-[hsl(var(--jbs-yellow))]">{s.tag}</span>
+                  )}
+                </div>
+                <h3 className="mt-6 text-balance text-[1.375rem] font-medium">{keepTogether(s.title)}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-white/70">{s.desc}</p>
+              </div>
+            </MotionItem>
+          ))}
+        </MotionStagger>
+
+        <MotionReveal>
+          <div className="mt-5 flex flex-col items-center justify-between gap-5 rounded-3xl border border-white/10 bg-gradient-to-r from-[hsl(var(--jbs-yellow))]/[0.07] via-white/[0.02] to-[hsl(var(--jbs-blue))]/[0.08] px-7 py-6 text-center backdrop-blur md:flex-row md:px-8 md:text-left">
+            <p className="text-pretty text-base text-white/80">
+              Votre besoin n&apos;entre dans aucune de ces cases ? Le sur-mesure commence souvent là.
+            </p>
+            <div className="flex flex-none flex-wrap justify-center gap-3">
+              <a href="#ticket" className={BTN_GHOST}>
+                Décrire mon besoin
+              </a>
+              <a href={PHONE_HREF} className={BTN_PRIMARY}>
+                <PhoneIcon />
+                {PHONE_DISPLAY}
+              </a>
+            </div>
+          </div>
+        </MotionReveal>
+      </Container>
+    </section>
   );
 }
 
@@ -205,19 +433,22 @@ function Methodology() {
     <section id="methode" className="relative mt-32 scroll-mt-24 md:mt-40">
       <Container>
         <MotionReveal>
-          <SectionHeading title="Trois étapes. Aucune improvisation.">
+          <SectionHeading label="Méthode" title="Trois étapes. Aucune improvisation.">
             Une démarche structurée pour transformer un besoin flou en livrable précis,
             utile, et mesurable. Vous décidez à chaque étape.
           </SectionHeading>
         </MotionReveal>
 
-        <MotionStagger className="mt-16 grid grid-cols-1 gap-5 md:grid-cols-3">
-          {steps.map((s) => (
-            <MotionItem key={s.n}>
-              <StepCard {...s} />
-            </MotionItem>
-          ))}
-        </MotionStagger>
+        <div className="mt-14">
+          <StepsRail count={steps.length} />
+          <MotionStagger className="grid grid-cols-1 gap-5 md:grid-cols-3">
+            {steps.map((s) => (
+              <MotionItem key={s.n}>
+                <StepCard {...s} />
+              </MotionItem>
+            ))}
+          </MotionStagger>
+        </div>
       </Container>
     </section>
   );
@@ -235,13 +466,16 @@ function StepCard({
   bullets: string[];
 }) {
   return (
-    <div className="lift group relative h-full overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.02] p-7 backdrop-blur">
+    <div data-spot className={`${CARD} group p-7`}>
       {/* subtle top accent */}
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[hsl(var(--jbs-blue))]/40 to-transparent" />
 
-      <div className="flex items-baseline justify-between">
-        <div className="text-sm font-medium text-[hsl(var(--jbs-yellow))]/85">Étape {n}</div>
-        <div aria-hidden="true" className="font-display text-5xl font-semibold leading-none text-white/[0.06] transition group-hover:text-white/[0.10]">
+      <div className="flex items-center justify-between">
+        <span className="bubble px-3 py-1 text-xs font-medium text-[hsl(var(--jbs-yellow))]">Étape {n}</span>
+        <div
+          aria-hidden="true"
+          className="font-display text-5xl font-semibold leading-none text-white/[0.07] transition-colors duration-300 group-hover:text-[hsl(var(--jbs-yellow))]/25"
+        >
           {n}
         </div>
       </div>
@@ -270,7 +504,7 @@ function Values() {
     <section className="mt-32 md:mt-40">
       <Container>
         <MotionReveal>
-          <SectionHeading title="Ce qui guide chaque mission." />
+          <SectionHeading label="Valeurs" title="Ce qui guide chaque mission." />
         </MotionReveal>
 
         <MotionStagger className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -324,13 +558,14 @@ function ValueCard({
       ? "from-[hsl(var(--jbs-blue))]/30 via-transparent"
       : "from-[hsl(var(--jbs-yellow))]/25 via-transparent";
   const dotClass = accent === "blue" ? "bg-[hsl(var(--jbs-blue))]" : "bg-[hsl(var(--jbs-yellow))]";
+  const labelClass = accent === "blue" ? "text-[#9dbcff]" : "text-[hsl(var(--jbs-yellow))]";
 
   return (
-    <div className="lift relative h-full overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 backdrop-blur md:p-10">
+    <div data-spot className="spot lift relative h-full overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 backdrop-blur md:p-10">
       <div className={`pointer-events-none absolute -top-32 right-0 h-64 w-64 rounded-full bg-gradient-to-br ${accentClass} to-transparent blur-3xl`} />
 
-      <div className="text-sm font-medium text-white/60">{eyebrow}</div>
-      <h3 className="mt-3 text-xl font-medium md:text-[1.375rem]">{title}</h3>
+      <span className={`bubble px-3 py-1 text-xs font-medium ${labelClass}`}>{eyebrow}</span>
+      <h3 className="mt-4 text-xl font-medium md:text-[1.375rem]">{title}</h3>
       <p className="mt-5 text-sm leading-relaxed text-white/70 md:text-base">{desc}</p>
 
       <ul className="mt-7 space-y-3">
@@ -357,7 +592,7 @@ function Realizations() {
     <section id="realisations" className="mt-32 scroll-mt-24 md:mt-40">
       <Container>
         <MotionReveal>
-          <SectionHeading title="Des produits livrés, pas des slides.">
+          <SectionHeading label="Réalisations" title="Des produits livrés, pas des slides.">
             Au-delà des missions clients, j&apos;ai conçu et lancé mes propres produits.
             Voici {count} preuves concrètes de ma capacité à passer de l&apos;idée au produit en production.
           </SectionHeading>
@@ -382,7 +617,8 @@ function LinkedInBridge() {
             href={LINKEDIN_COMPANY}
             target="_blank"
             rel="noopener noreferrer"
-            className="group relative flex flex-col items-start gap-6 overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-r from-[hsl(var(--jbs-blue))]/10 via-white/[0.02] to-white/[0.02] p-8 backdrop-blur transition hover:border-white/20 md:flex-row md:items-center md:justify-between md:p-10"
+            data-spot
+            className="spot group relative flex flex-col items-start gap-6 overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-r from-[hsl(var(--jbs-blue))]/10 via-white/[0.02] to-white/[0.02] p-8 backdrop-blur transition hover:border-white/20 md:flex-row md:items-center md:justify-between md:p-10"
           >
             <div className="pointer-events-none absolute -right-32 -top-32 h-72 w-72 rounded-full bg-[hsl(var(--jbs-blue))]/20 blur-3xl transition-opacity group-hover:opacity-80" />
 
@@ -417,6 +653,53 @@ function LinkedInBridge() {
   );
 }
 
+/* ─────────────────────────────  QUESTIONS FRÉQUENTES  ───────────────────────────── */
+
+/* Mêmes faits que la FAQ des données structurées (layout.tsx), dits à la première personne. */
+const FAQ: FaqItem[] = [
+  {
+    q: "À qui s'adressent vos services ?",
+    a: "Aux dirigeants de PME, d'ETI et de scale-ups qui veulent intégrer l'IA dans leur activité, automatiser des processus ou lancer un produit digital sur-mesure. Pas de template : chaque mission est unique et orientée ROI mesurable.",
+  },
+  {
+    q: "Comment se déroule une mission ?",
+    a: "En trois étapes. L'audit : immersion, cartographie des flux, diagnostic 360°, analyse de la stack. L'identification : isolation des points de friction, priorisation des leviers d'impact, roadmap actionnable. La mise en œuvre : conception et livraison de la solution sur-mesure, itérations, mise en production. Vous décidez à chaque étape.",
+  },
+  {
+    q: "Quel délai pour un premier livrable ?",
+    a: "Entre 72 heures et 7 jours après le cadrage initial, selon la complexité de la mission.",
+  },
+  {
+    q: "Le premier échange est-il payant ?",
+    a: "Non. Le premier échange téléphonique est gratuit : 30 minutes pour comprendre votre contexte et voir si nous pouvons travailler ensemble, sans engagement.",
+  },
+  {
+    q: "Travaillez-vous à distance ?",
+    a: "Oui. Jungle.Block Solutions est basé à Bayonne, en Nouvelle-Aquitaine, et intervient à distance partout en France et en Europe francophone.",
+  },
+  {
+    q: "Pouvez-vous améliorer ma visibilité dans les IA génératives ?",
+    a: "Oui. J'ai conçu Agentable, un outil d'audit GEO automatisé pour PME françaises, et j'accompagne les marques pour améliorer leur visibilité dans ChatGPT, Claude, Perplexity et Gemini : audits, recommandations et plans d'action.",
+  },
+];
+
+function FaqSection() {
+  return (
+    <section id="faq" className="mt-32 scroll-mt-24 md:mt-40">
+      <Container>
+        <MotionReveal>
+          <SectionHeading label="Questions fréquentes" title="Ce qu'on me demande avant de démarrer." />
+        </MotionReveal>
+        <MotionReveal delay={0.1}>
+          <div className="mx-auto mt-12 max-w-3xl">
+            <Faq items={FAQ} />
+          </div>
+        </MotionReveal>
+      </Container>
+    </section>
+  );
+}
+
 /* ─────────────────────────────  TICKET  ───────────────────────────── */
 
 function TicketSection() {
@@ -424,14 +707,14 @@ function TicketSection() {
     <section id="ticket" className="mt-32 scroll-mt-24 md:mt-40">
       <Container>
         <MotionReveal>
-          <SectionHeading title="Décrivez votre besoin en 30 secondes.">
+          <SectionHeading label="Cadrage rapide" title="Décrivez votre besoin en 30 secondes.">
             Trois questions, un ticket clair, une prochaine étape. Idéal si vous voulez
             avancer sans encore décrocher le téléphone.
           </SectionHeading>
         </MotionReveal>
 
         <MotionReveal delay={0.1}>
-          <div className="mx-auto mt-12 max-w-4xl rounded-3xl border border-white/10 bg-white/[0.03] p-2 backdrop-blur md:p-3">
+          <div className="mx-auto mt-12 max-w-4xl rounded-3xl border border-white/10 bg-white/[0.03] p-2 shadow-[0_40px_120px_-60px_rgba(37,99,235,0.8)] backdrop-blur md:p-3">
             <ChatTicket recipientEmail={EMAIL} />
           </div>
         </MotionReveal>
@@ -444,18 +727,17 @@ function TicketSection() {
 
 function ContactSection() {
   const footLink = "transition hover:text-white/80";
-  const outlineButton =
-    "inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-sm font-medium text-white/85 transition hover:bg-white/10";
   return (
     <section id="contact" className="mt-32 scroll-mt-24 pb-24 md:mt-40">
       <Container>
         <MotionReveal>
           <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.06] via-white/[0.02] to-white/[0.02] p-8 backdrop-blur sm:p-10 md:p-14">
-            <div className="pointer-events-none absolute -top-32 -left-20 h-72 w-72 rounded-full bg-[hsl(var(--jbs-yellow))]/15 blur-3xl" />
+            <div className="halo-b pointer-events-none absolute -top-32 -left-20 h-72 w-72 rounded-full bg-[hsl(var(--jbs-yellow))]/15 blur-3xl" />
             <div className="pointer-events-none absolute -bottom-32 right-0 h-72 w-72 rounded-full bg-[hsl(var(--jbs-blue))]/20 blur-3xl" />
 
             <div className="relative">
-              <h2 className="text-[1.75rem] font-medium leading-[1.15] md:text-[2.625rem]">
+              <span className="bubble px-3.5 py-1.5 text-xs font-medium text-[hsl(var(--jbs-yellow))]">Contact</span>
+              <h2 className="mt-5 text-[1.75rem] font-medium leading-[1.15] md:text-[2.625rem]">
                 On en discute ?
               </h2>
               <p className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-white/70">
@@ -464,20 +746,17 @@ function ContactSection() {
               </p>
 
               <div className="mt-9 flex flex-wrap gap-3">
-                <a
-                  href={PHONE_HREF}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[hsl(var(--jbs-yellow))] px-6 py-3 text-sm font-semibold text-black shadow-[0_0_0_1px_rgba(251,191,36,0.4),0_20px_60px_-20px_rgba(251,191,36,0.5)] transition hover:brightness-95"
-                >
+                <a href={PHONE_HREF} className={`${BTN_PRIMARY} cta-breathe`}>
                   <PhoneIcon />
                   {PHONE_DISPLAY}
                 </a>
-                <a href={`mailto:${EMAIL}`} className={outlineButton}>
+                <a href={`mailto:${EMAIL}`} className={BTN_GHOST}>
                   <svg viewBox="0 0 24 24" className="h-4 w-4 flex-none" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                     <path d="M4 4h16v16H4z" /><path d="M4 4l8 8 8-8" />
                   </svg>
                   {EMAIL}
                 </a>
-                <a href={LINKEDIN_COMPANY} target="_blank" rel="noopener noreferrer" className={outlineButton}>
+                <a href={LINKEDIN_COMPANY} target="_blank" rel="noopener noreferrer" className={BTN_GHOST}>
                   <LinkedInIcon className="h-4 w-4 flex-none" />
                   Page LinkedIn
                 </a>
