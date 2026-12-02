@@ -1,13 +1,14 @@
+import LegalShell from "@/components/LegalShell";
+
 export const metadata = {
   title: "Conditions générales d'utilisation",
+  alternates: { canonical: "/cgu" },
   description: "CGU de Jungle.Block Solutions.",
 };
 
 export default function CGU() {
   return (
-    <main className="max-w-3xl mx-auto px-6 py-20 text-white">
-      <h1 className="text-3xl font-bold mb-8">Conditions générales d&apos;utilisation</h1>
-      <div className="space-y-6 text-gray-300 text-sm leading-relaxed">
+    <LegalShell title={<>Conditions générales d&apos;utilisation</>}>
         <section>
           <h2 className="text-white font-semibold text-base mb-2">Objet</h2>
           <p>Les présentes CGU régissent l&apos;utilisation du site jungleblocksolutions.com édité par Jungle.Block Solutions (Vincent Raymond Jacques Fournier, EI, SIRET 99521609000010).</p>
@@ -24,7 +25,6 @@ export default function CGU() {
           <h2 className="text-white font-semibold text-base mb-2">Droit applicable</h2>
           <p>Les présentes CGU sont soumises au droit français. En cas de litige, les tribunaux français seront compétents.</p>
         </section>
-      </div>
-    </main>
+    </LegalShell>
   )
 }

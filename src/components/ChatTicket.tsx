@@ -107,17 +107,20 @@ export default function ChatTicket({
     <div className="rounded-3xl border border-white/10 bg-white/5 p-5 backdrop-blur">
       <div className="flex items-center justify-between gap-4">
         <div>
-          <div className="text-sm font-semibold">Décrivez votre besoin en 30 secondes.</div>
-          <div className="mt-1 text-xs text-white/60">3 questions → ticket projet</div>
+          <div className="text-sm font-semibold">Ticket projet</div>
+          <div className="mt-1 text-xs text-white/60">3 questions, puis votre contact</div>
         </div>
         <button
-          className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs text-white/70 hover:bg-white/10"
+          type="button"
+          className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs text-white/70 transition hover:bg-white/10"
           onClick={() => {
             setStep(0);
             setType("");
             setObjective("");
             setTimeline("");
             setContact("");
+            setNotes("");
+            setSent(null);
           }}
         >
           Réinitialiser
@@ -155,6 +158,7 @@ export default function ChatTicket({
             <textarea
               className="mt-3 w-full resize-none rounded-xl border border-white/10 bg-black/30 px-3 py-2 text-sm outline-none placeholder:text-white/30 focus:ring-2 focus:ring-[hsl(var(--jbs-yellow))]/40"
               placeholder="Contexte / note (optionnel, 300 caractères max)"
+              aria-label="Contexte ou note (optionnel, 300 caractères au plus)"
               maxLength={300}
               rows={3}
               value={notes}
@@ -163,12 +167,14 @@ export default function ChatTicket({
             <input
               className="mt-3 w-full rounded-xl border border-white/10 bg-black/30 px-3 py-2 text-sm outline-none placeholder:text-white/30 focus:ring-2 focus:ring-[hsl(var(--jbs-yellow))]/40"
               placeholder="Email ou téléphone"
+              aria-label="Votre email ou votre téléphone"
               value={contact}
               onChange={(e) => setContact(e.target.value)}
             />
 
             <div className="mt-3 flex flex-wrap gap-2">
               <button
+                type="button"
                 className={`inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm font-medium transition ${
                   canSend && !sending
                     ? "bg-[hsl(var(--jbs-yellow))] text-black hover:brightness-95"
@@ -180,22 +186,25 @@ export default function ChatTicket({
                 {sending ? "Envoi…" : "Valider et envoyer"}
               </button>
               <button
-                className="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm text-white/80 hover:bg-white/10"
+                type="button"
+                className="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm text-white/80 transition hover:bg-white/10"
                 onClick={() => navigator.clipboard.writeText(ticket)}
               >
                 Copier
               </button>
             </div>
 
-            {sent === "ok" ? (
-              <div className="mt-3 rounded-2xl border border-emerald-400/20 bg-emerald-400/10 p-3 text-xs text-emerald-100">
-                Ticket envoyé. Merci, réponse rapide.
-              </div>
-            ) : sent === "err" ? (
-              <div className="mt-3 rounded-2xl border border-red-400/20 bg-red-400/10 p-3 text-xs text-red-100">
-                Envoi impossible. Copiez le ticket et contactez-nous par email.
-              </div>
-            ) : null}
+            <div role="status" aria-live="polite">
+              {sent === "ok" ? (
+                <div className="mt-3 rounded-2xl border border-emerald-400/20 bg-emerald-400/10 p-3 text-xs text-emerald-100">
+                  Ticket envoyé. Merci, réponse rapide.
+                </div>
+              ) : sent === "err" ? (
+                <div className="mt-3 rounded-2xl border border-red-400/20 bg-red-400/10 p-3 text-xs text-red-100">
+                  Envoi impossible. Copiez le ticket et contactez-nous par email.
+                </div>
+              ) : null}
+            </div>
 
             <div className="mt-3 text-xs text-white/50">
               En validant, le ticket est envoyé automatiquement à {recipientEmail}.
@@ -238,7 +247,8 @@ function Choices({ items, onPick }: { items: string[]; onPick: (v: string) => vo
       {items.map((it) => (
         <button
           key={it}
-          className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm text-white/80 hover:bg-white/10"
+          type="button"
+          className="rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm text-white/80 transition hover:bg-white/10"
           onClick={() => onPick(it)}
         >
           {it}

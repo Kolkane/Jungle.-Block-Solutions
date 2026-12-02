@@ -1,10 +1,10 @@
-"use client";
-
-import { useCallback, useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import Link from "next/link";
+import Brand from "@/components/Brand";
 import Container from "@/components/Container";
 import ChatTicket from "@/components/ChatTicket";
 import HeroBackdrop from "@/components/HeroBackdrop";
+import RealizationsCarousel from "@/components/Realizations";
+import { PRODUCTS } from "@/components/products";
 import { MotionReveal, MotionStagger, MotionItem } from "@/components/MotionReveal";
 
 const PHONE_DISPLAY = "06 81 28 54 33";
@@ -15,66 +15,72 @@ const CUIBONO_URL = "https://www.cuibono.io";
 const IMBRIN_URL = "https://imbrin.fr";
 const SCANOTOP_URL = "https://scanotop.fr";
 const CUIBONO_JURIDIQUE = "https://www.cuibono.io/juridique";
-const EASE = [0.22, 1, 0.36, 1] as const;
 
 export default function Home() {
   return (
     <div>
       <SiteHeader />
-      <Hero />
-      <Methodology />
-      <Values />
-      <Realizations />
-      <LinkedInBridge />
-      <TicketSection />
-      <ContactSection />
+      <main>
+        <Hero />
+        <Methodology />
+        <Values />
+        <Realizations />
+        <LinkedInBridge />
+        <TicketSection />
+        <ContactSection />
+      </main>
     </div>
+  );
+}
+
+/* ─────────────────────────────  ICÔNES  ───────────────────────────── */
+
+function PhoneIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4 flex-none" fill="currentColor" aria-hidden="true">
+      <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.57.57 1 1 0 011 1v3.5a1 1 0 01-1 1C10.85 21.01 2.99 13.15 2.99 3.5a1 1 0 011-1H7.5a1 1 0 011 1 11.36 11.36 0 00.57 3.57 1 1 0 01-.25 1.02l-2.2 2.2z" />
+    </svg>
+  );
+}
+
+function LinkedInIcon({ className }: { className: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
+      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.063 2.063 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+    </svg>
   );
 }
 
 /* ─────────────────────────────  HEADER  ───────────────────────────── */
 
 function SiteHeader() {
+  const navLink = "hidden rounded-xl px-3 py-2 text-sm text-white/70 transition hover:text-white md:inline-block";
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-black/40 backdrop-blur-xl">
       <Container>
-        <div className="flex items-center justify-between py-4">
-          <div className="flex items-center gap-3">
-            <div className="grid h-9 w-9 place-items-center rounded-xl bg-white/5 ring-1 ring-white/10 overflow-hidden">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo.png" alt="Jungle.Block Solutions" className="h-9 w-9 object-contain" />
-            </div>
-            <div className="font-semibold tracking-tight">Jungle.Block Solutions</div>
-          </div>
-          <div className="flex items-center gap-2">
-            <a
-              href="#methode"
-              className="hidden rounded-xl px-3 py-2 text-sm text-white/70 hover:text-white md:inline-block"
-            >
+        <div className="flex items-center justify-between gap-3 py-3.5">
+          <Brand />
+          <nav aria-label="Navigation principale" className="flex flex-none items-center gap-2">
+            <a href="#methode" className={navLink}>
               Méthode
             </a>
-            <a
-              href="#realisations"
-              className="hidden rounded-xl px-3 py-2 text-sm text-white/70 hover:text-white md:inline-block"
-            >
+            <a href="#realisations" className={navLink}>
               Réalisations
             </a>
-            <a
-              href="#contact"
-              className="hidden rounded-xl px-3 py-2 text-sm text-white/70 hover:text-white md:inline-block"
-            >
+            <a href="#contact" className={navLink}>
               Contact
             </a>
+            {/* Sur mobile le numéro ne tient pas à côté du nom : « Appeler », puis l'icône seule sous 380 px. */}
             <a
               href={PHONE_HREF}
-              className="group inline-flex items-center gap-2 rounded-xl bg-[hsl(var(--jbs-yellow))] px-4 py-2 text-sm font-semibold text-black transition hover:brightness-95"
+              aria-label={`Appeler le ${PHONE_DISPLAY}`}
+              className="inline-flex items-center gap-2 whitespace-nowrap rounded-xl bg-[hsl(var(--jbs-yellow))] px-3.5 py-2 text-sm font-semibold text-black transition hover:brightness-95 sm:px-4"
             >
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
-                <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.57.57 1 1 0 011 1v3.5a1 1 0 01-1 1C10.85 21.01 2.99 13.15 2.99 3.5a1 1 0 011-1H7.5a1 1 0 011 1 11.36 11.36 0 00.57 3.57 1 1 0 01-.25 1.02l-2.2 2.2z" />
-              </svg>
-              {PHONE_DISPLAY}
+              <PhoneIcon />
+              <span className="max-[379px]:hidden sm:hidden">Appeler</span>
+              <span className="hidden sm:inline">{PHONE_DISPLAY}</span>
             </a>
-          </div>
+          </nav>
         </div>
       </Container>
     </header>
@@ -83,63 +89,40 @@ function SiteHeader() {
 
 /* ─────────────────────────────  HERO  ───────────────────────────── */
 
+/* Le titre s'affiche tout de suite (c'est le plus grand élément de l'écran) ; le reste entre en fondu, en CSS. */
 function Hero() {
-  const reduce = useReducedMotion();
   return (
-    <section className="relative pt-20 md:pt-28">
+    <section className="relative pt-16 md:pt-24">
       <HeroBackdrop />
       <Container>
         <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: EASE }}
-            className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-white/70 backdrop-blur"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[hsl(var(--jbs-yellow))] opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-[hsl(var(--jbs-yellow))]" />
+          <h1 className="text-[clamp(1.75rem,8.2vw,2.5rem)] font-medium leading-[1.1] sm:text-[min(3.75rem,calc((100vw-3rem)/13.4))]">
+            Des solutions <span className="whitespace-nowrap">sur-mesure</span>
+            <br />
+            <span className="text-white/70">
+              pour décider mieux, <br className="hidden sm:block" />
+              livrer plus vite.
             </span>
-            Audit · Stratégie · IA sur-mesure
-          </motion.div>
+          </h1>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.1, ease: EASE }}
-            className="mt-6 text-balance text-4xl font-semibold leading-[1.05] tracking-tight md:text-6xl"
-          >
-            Des solutions sur-mesure
-            <br className="hidden md:block" />{" "}
-            <span className="bg-gradient-to-r from-white via-white to-white/60 bg-clip-text text-transparent">
-              pour décider mieux, livrer plus vite.
-            </span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.25, ease: EASE }}
-            className="mt-6 max-w-2xl text-base leading-relaxed text-white/65 md:text-lg"
+          <p
+            className="hero-in mt-6 max-w-2xl text-pretty text-base leading-relaxed text-white/65 md:text-lg"
+            style={{ ["--d" as string]: "0.1s" }}
           >
             J&apos;audite votre activité, j&apos;identifie les leviers d&apos;impact, puis je conçois
             et déploie la solution stratégique ou technologique qui résout votre problème.
             Aucun template, uniquement de l&apos;ingénierie sur-mesure.
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.4, ease: EASE }}
-            className="mt-9 flex flex-wrap items-center justify-center gap-3"
+          <div
+            className="hero-in mt-9 flex flex-wrap items-center justify-center gap-3"
+            style={{ ["--d" as string]: "0.2s" }}
           >
             <a
               href={PHONE_HREF}
-              className="group inline-flex items-center gap-2 rounded-xl bg-[hsl(var(--jbs-yellow))] px-6 py-3 text-sm font-semibold text-black shadow-[0_0_0_1px_rgba(251,191,36,0.4),0_20px_60px_-20px_rgba(251,191,36,0.5)] transition hover:brightness-95"
+              className="inline-flex items-center gap-2 rounded-xl bg-[hsl(var(--jbs-yellow))] px-6 py-3 text-sm font-semibold text-black shadow-[0_0_0_1px_rgba(251,191,36,0.4),0_20px_60px_-20px_rgba(251,191,36,0.5)] transition hover:brightness-95"
             >
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
-                <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.57.57 1 1 0 011 1v3.5a1 1 0 01-1 1C10.85 21.01 2.99 13.15 2.99 3.5a1 1 0 011-1H7.5a1 1 0 011 1 11.36 11.36 0 00.57 3.57 1 1 0 01-.25 1.02l-2.2 2.2z" />
-              </svg>
+              <PhoneIcon />
               Appeler : {PHONE_DISPLAY}
             </a>
             <a
@@ -148,48 +131,57 @@ function Hero() {
             >
               Voir la méthode
             </a>
-          </motion.div>
+          </div>
 
-          {/* KPI strip */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.55, ease: EASE }}
-            className="mt-16 w-full rounded-3xl border border-white/10 bg-white/[0.03] p-1 backdrop-blur"
+          {/* Audit, Stratégie, IA sur-mesure : les trois temps de l'offre, chacun avec son repère chiffré. */}
+          <div
+            className="hero-in mt-14 w-full rounded-3xl border border-white/10 bg-white/[0.03] backdrop-blur md:mt-16"
+            style={{ ["--d" as string]: "0.3s" }}
           >
-            <div className="grid grid-cols-1 divide-white/10 sm:grid-cols-3 sm:divide-x">
-              <KpiCell label="Premier livrable" value="72 h à 7 j" />
-              <KpiCell label="Audit stratégique" value="30 min offerts" />
-              <KpiCell label="Spécialité" value="IA · Automatisation · Produit" />
-            </div>
-          </motion.div>
-
-          {!reduce && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 1, delay: 1 }}
-              className="mt-12 flex flex-col items-center gap-2 text-xs text-white/40"
-            >
-              <span>Scroller pour découvrir la méthode</span>
-              <motion.div
-                animate={{ y: [0, 6, 0] }}
-                transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                className="h-6 w-px bg-gradient-to-b from-white/40 to-transparent"
-              />
-            </motion.div>
-          )}
+            <dl className="grid grid-cols-1 divide-y divide-white/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+              <Pillar word="Audit" fact="30 min offerts" />
+              <Pillar word="Stratégie" fact="Leviers d'impact priorisés" />
+              <Pillar word="IA sur-mesure" fact="Premier livrable en 72 h à 7 j" />
+            </dl>
+          </div>
         </div>
       </Container>
     </section>
   );
 }
 
-function KpiCell({ label, value }: { label: string; value: string }) {
+function Pillar({ word, fact }: { word: string; fact: string }) {
   return (
-    <div className="px-4 py-5 text-center">
-      <div className="text-[11px] uppercase tracking-[0.18em] text-white/45">{label}</div>
-      <div className="mt-2 text-sm font-semibold md:text-base">{value}</div>
+    <div className="px-5 py-5 text-center sm:py-6 md:py-7">
+      <dt className="font-display text-[1.375rem] font-medium md:text-[1.625rem]">
+        <span aria-hidden="true" className="mx-auto mb-3.5 block h-px w-7 bg-[hsl(var(--jbs-yellow))]" />
+        {word}
+      </dt>
+      <dd className="mt-1.5 text-sm text-white/60">{fact}</dd>
+    </div>
+  );
+}
+
+/* ─────────────────────────────  TITRE DE SECTION  ───────────────────────────── */
+
+function SectionHeading({
+  eyebrow,
+  title,
+  children,
+}: {
+  eyebrow: string;
+  title: string;
+  children?: React.ReactNode;
+}) {
+  return (
+    <div className="mx-auto max-w-3xl text-center">
+      <div className="text-xs uppercase tracking-[0.22em] text-[hsl(var(--jbs-yellow))]/80">{eyebrow}</div>
+      <h2 className="mt-4 text-balance text-[1.75rem] font-medium leading-[1.15] md:text-[2.625rem]">
+        {title}
+      </h2>
+      {children && (
+        <p className="mx-auto mt-5 max-w-2xl text-pretty text-base leading-relaxed text-white/65">{children}</p>
+      )}
     </div>
   );
 }
@@ -222,18 +214,10 @@ function Methodology() {
     <section id="methode" className="relative mt-32 scroll-mt-24 md:mt-40">
       <Container>
         <MotionReveal>
-          <div className="mx-auto max-w-2xl text-center">
-            <div className="text-xs uppercase tracking-[0.22em] text-[hsl(var(--jbs-yellow))]/80">
-              Méthode
-            </div>
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-5xl">
-              Trois étapes. Aucune improvisation.
-            </h2>
-            <p className="mt-5 text-base leading-relaxed text-white/65">
-              Une démarche structurée pour transformer un besoin flou en livrable précis,
-              utile, et mesurable. Vous décidez à chaque étape.
-            </p>
-          </div>
+          <SectionHeading eyebrow="Méthode" title="Trois étapes. Aucune improvisation.">
+            Une démarche structurée pour transformer un besoin flou en livrable précis,
+            utile, et mesurable. Vous décidez à chaque étape.
+          </SectionHeading>
         </MotionReveal>
 
         <MotionStagger className="mt-16 grid grid-cols-1 gap-5 md:grid-cols-3">
@@ -260,11 +244,7 @@ function StepCard({
   bullets: string[];
 }) {
   return (
-    <motion.div
-      whileHover={{ y: -3 }}
-      transition={{ duration: 0.25, ease: EASE }}
-      className="group relative h-full overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.02] p-7 backdrop-blur"
-    >
+    <div className="lift group relative h-full overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.02] p-7 backdrop-blur">
       {/* subtle top accent */}
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[hsl(var(--jbs-blue))]/40 to-transparent" />
 
@@ -272,25 +252,25 @@ function StepCard({
         <div className="font-mono text-xs tracking-[0.2em] text-[hsl(var(--jbs-yellow))]/80">
           ÉTAPE {n}
         </div>
-        <div className="text-5xl font-semibold leading-none text-white/[0.06] transition group-hover:text-white/[0.10]">
+        <div aria-hidden="true" className="font-display text-5xl font-semibold leading-none text-white/[0.06] transition group-hover:text-white/[0.10]">
           {n}
         </div>
       </div>
 
-      <h3 className="mt-4 text-2xl font-semibold tracking-tight">{title}</h3>
+      <h3 className="mt-4 text-[1.375rem] font-medium">{title}</h3>
       <p className="mt-3 text-sm leading-relaxed text-white/70">{desc}</p>
 
       <div className="mt-6 flex flex-wrap gap-2">
         {bullets.map((b) => (
           <span
             key={b}
-            className="rounded-full border border-white/10 bg-black/30 px-3 py-1 text-[11px] text-white/60"
+            className="rounded-full border border-white/10 bg-black/30 px-3 py-1 text-[11px] text-white/65"
           >
             {b}
           </span>
         ))}
       </div>
-    </motion.div>
+    </div>
   );
 }
 
@@ -301,14 +281,7 @@ function Values() {
     <section className="mt-32 md:mt-40">
       <Container>
         <MotionReveal>
-          <div className="mx-auto max-w-2xl text-center">
-            <div className="text-xs uppercase tracking-[0.22em] text-[hsl(var(--jbs-yellow))]/80">
-              Valeurs
-            </div>
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-5xl">
-              Ce qui guide chaque mission.
-            </h2>
-          </div>
+          <SectionHeading eyebrow="Valeurs" title="Ce qui guide chaque mission." />
         </MotionReveal>
 
         <MotionStagger className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -364,15 +337,11 @@ function ValueCard({
   const dotClass = accent === "blue" ? "bg-[hsl(var(--jbs-blue))]" : "bg-[hsl(var(--jbs-yellow))]";
 
   return (
-    <motion.div
-      whileHover={{ y: -3 }}
-      transition={{ duration: 0.25, ease: EASE }}
-      className="relative h-full overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 backdrop-blur md:p-10"
-    >
+    <div className="lift relative h-full overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-8 backdrop-blur md:p-10">
       <div className={`pointer-events-none absolute -top-32 right-0 h-64 w-64 rounded-full bg-gradient-to-br ${accentClass} to-transparent blur-3xl`} />
 
-      <div className="text-xs uppercase tracking-[0.22em] text-white/45">{eyebrow}</div>
-      <h3 className="mt-4 text-2xl font-semibold tracking-tight md:text-3xl">{title}</h3>
+      <div className="text-xs uppercase tracking-[0.22em] text-white/55">{eyebrow}</div>
+      <h3 className="mt-4 text-xl font-medium md:text-[1.375rem]">{title}</h3>
       <p className="mt-5 text-sm leading-relaxed text-white/70 md:text-base">{desc}</p>
 
       <ul className="mt-7 space-y-3">
@@ -383,305 +352,33 @@ function ValueCard({
           </li>
         ))}
       </ul>
-    </motion.div>
+    </div>
   );
 }
 
 /* ─────────────────────────────  RÉALISATIONS  ───────────────────────────── */
 
-type Product = {
-  name: string;
-  tag: string;
-  // Phrase courte sous le nom (Scanotop).
-  line?: string;
-  desc: string;
-  href: string;
-  metric?: { value: string; label: string };
-  accent: "indigo" | "yellow" | "emerald" | "sky" | "violet" | "orange" | "marine";
-};
-
-const PRODUCTS: Product[] = [
-  {
-    name: "CuiBono",
-    tag: "Registre · Data",
-    desc: "Qui prend le contrôle des PME de votre marché, et depuis quand. Chaque fait avec sa pièce BODACC ou RNE.",
-    href: CUIBONO_URL,
-    metric: { value: "J+1", label: "Après le BODACC" },
-    accent: "orange",
-  },
-  {
-    name: "Scanotop",
-    tag: "Toitures · Data",
-    line: "Le toit, le propriétaire, le numéro.",
-    desc: "Prospection toiture par zone : toitures plates et sombres mesurées sur données IGN, occupant, propriétaire probable et numéro, en liste de travail. Un service Imbrin.",
-    href: "https://scanotop.fr",
-    metric: { value: "20 km", label: "Par zone exclusive" },
-    accent: "marine",
-  },
-  {
-    name: "Imbrin",
-    tag: "Origination · M&A",
-    desc: "Origination de cibles pour cabinets M&A. Détection de signaux de transmission sur les PME françaises, dossiers sourcés et vérifiés avant livraison.",
-    href: "https://imbrin.fr",
-    accent: "yellow",
-  },
-  {
-    name: "Agentable",
-    tag: "GEO · IA",
-    desc: "Audit GEO automatisé pour PME : mesure de visibilité dans les LLM (ChatGPT, Perplexity, Gemini) et recommandations actionnables.",
-    href: "https://agentable.fr",
-    metric: { value: "10 min", label: "Audit complet" },
-    accent: "indigo",
-  },
-  {
-    name: "Rekovly",
-    tag: "IA · Recouvrement",
-    desc: "Premier agent IA de recouvrement pour TPE/PME. Marc, chargé de recouvrement virtuel, relance vos clients en retard 24/7 par email, SMS et courrier recommandé. Compatible Pennylane, Sellsy, Tiime, Axonaut.",
-    href: "https://www.rekovly.com",
-    metric: { value: "24/7", label: "Relances automatisées" },
-    accent: "sky",
-  },
-  {
-    name: "Bastien",
-    tag: "IA · Expertise comptable",
-    desc: "Collaborateur IA pour cabinets d'experts-comptables. Surveille la santé financière des clients PME via les FEC, détecte les difficultés 6 à 12 mois en avance, livre chaque lundi un rapport avec emails pré-rédigés. 100% souverain français.",
-    href: "https://www.veillor.fr",
-    metric: { value: "6-12 mois", label: "D'anticipation" },
-    accent: "violet",
-  },
-  {
-    name: "Veillor_Layer",
-    tag: "Renseignement · CGP",
-    desc: "Système de signaux faibles patrimoniaux pour cabinets CGP. Détection IA, scoring narratif, brief confidentiel hebdomadaire.",
-    href: "#contact",
-    metric: { value: "9 800+", label: "Annonces / semaine" },
-    accent: "yellow",
-  },
-  {
-    name: "Radar Immobilier",
-    tag: "Intelligence territoriale",
-    desc: "Scoring algorithmique de biens, carte thermique des opportunités, alertes temps réel. Déployable en white-label.",
-    href: "#contact",
-    metric: { value: "7 700+", label: "Biens scorés" },
-    accent: "emerald",
-  },
-];
+/* Les cartes sont dans src/components/products.ts, le carrousel dans src/components/Realizations.tsx. */
+const COUNT_WORDS = ["zéro", "une", "deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze"];
 
 function Realizations() {
-  const scrollerRef = useRef<HTMLDivElement | null>(null);
-  const cardRefs = useRef<Array<HTMLDivElement | null>>([]);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [canPrev, setCanPrev] = useState(false);
-  const [canNext, setCanNext] = useState(true);
-
-  const updateState = useCallback(() => {
-    const el = scrollerRef.current;
-    if (!el) return;
-    const { scrollLeft, scrollWidth, clientWidth } = el;
-    setCanPrev(scrollLeft > 4);
-    setCanNext(scrollLeft + clientWidth < scrollWidth - 4);
-
-    const elRect = el.getBoundingClientRect();
-    let best = 0;
-    let bestDist = Infinity;
-    cardRefs.current.forEach((card, i) => {
-      if (!card) return;
-      const dist = Math.abs(card.getBoundingClientRect().left - elRect.left);
-      if (dist < bestDist) {
-        bestDist = dist;
-        best = i;
-      }
-    });
-    setActiveIndex(best);
-  }, []);
-
-  useEffect(() => {
-    updateState();
-    const el = scrollerRef.current;
-    if (!el) return;
-    const onScroll = () => updateState();
-    el.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", updateState);
-    return () => {
-      el.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", updateState);
-    };
-  }, [updateState]);
-
-  const scrollToIndex = (i: number) => {
-    const card = cardRefs.current[i];
-    const el = scrollerRef.current;
-    if (!card || !el) return;
-    const cardRect = card.getBoundingClientRect();
-    const elRect = el.getBoundingClientRect();
-    el.scrollTo({
-      left: el.scrollLeft + (cardRect.left - elRect.left),
-      behavior: "smooth",
-    });
-  };
-
-  const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if (e.key === "ArrowRight") {
-      e.preventDefault();
-      scrollToIndex(Math.min(activeIndex + 1, PRODUCTS.length - 1));
-    } else if (e.key === "ArrowLeft") {
-      e.preventDefault();
-      scrollToIndex(Math.max(activeIndex - 1, 0));
-    }
-  };
-
+  // Le nombre annoncé suit la liste des cartes : il ne peut plus s'en écarter.
+  const count = COUNT_WORDS[PRODUCTS.length] ?? String(PRODUCTS.length);
   return (
     <section id="realisations" className="mt-32 scroll-mt-24 md:mt-40">
       <Container>
         <MotionReveal>
-          <div className="mx-auto max-w-2xl text-center">
-            <div className="text-xs uppercase tracking-[0.22em] text-[hsl(var(--jbs-yellow))]/80">
-              Réalisations
-            </div>
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-5xl">
-              Des produits livrés, pas des slides.
-            </h2>
-            <p className="mt-5 text-base leading-relaxed text-white/65">
-              Au-delà des missions clients, j&apos;ai conçu et lancé mes propres produits.
-              Voici huit preuves concrètes de ma capacité à passer de l&apos;idée au produit en production.
-            </p>
-          </div>
+          <SectionHeading eyebrow="Réalisations" title="Des produits livrés, pas des slides.">
+            Au-delà des missions clients, j&apos;ai conçu et lancé mes propres produits.
+            Voici {count} preuves concrètes de ma capacité à passer de l&apos;idée au produit en production.
+          </SectionHeading>
         </MotionReveal>
 
         <MotionReveal>
-          <div className="mt-10 flex items-center justify-end gap-2">
-            <button
-              type="button"
-              onClick={() => scrollToIndex(Math.max(activeIndex - 1, 0))}
-              disabled={!canPrev}
-              aria-label="Réalisation précédente"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white/80 transition hover:border-white/30 hover:bg-white/[0.08] hover:text-white disabled:pointer-events-none disabled:opacity-30"
-            >
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M15 18l-6-6 6-6" />
-              </svg>
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollToIndex(Math.min(activeIndex + 1, PRODUCTS.length - 1))}
-              disabled={!canNext}
-              aria-label="Réalisation suivante"
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white/80 transition hover:border-white/30 hover:bg-white/[0.08] hover:text-white disabled:pointer-events-none disabled:opacity-30"
-            >
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M9 6l6 6-6 6" />
-              </svg>
-            </button>
-          </div>
-
-          <div
-            ref={scrollerRef}
-            role="region"
-            aria-roledescription="carousel"
-            aria-label="Réalisations"
-            tabIndex={0}
-            onKeyDown={onKeyDown}
-            className="mt-4 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-2 outline-none [-ms-overflow-style:none] [scrollbar-width:none] focus-visible:ring-2 focus-visible:ring-white/20 [&::-webkit-scrollbar]:hidden"
-          >
-            {PRODUCTS.map((p, i) => (
-              <div
-                key={p.name}
-                ref={(el) => {
-                  cardRefs.current[i] = el;
-                }}
-                role="group"
-                aria-roledescription="slide"
-                aria-label={`${i + 1} sur ${PRODUCTS.length} : ${p.name}`}
-                className="snap-start shrink-0 basis-[85%] sm:basis-[60%] md:basis-[46%] lg:basis-[31%]"
-              >
-                <ProductCard {...p} />
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-6 flex justify-center gap-2">
-            {PRODUCTS.map((p, i) => (
-              <button
-                key={p.name}
-                type="button"
-                onClick={() => scrollToIndex(i)}
-                aria-label={`Aller à la carte ${i + 1} : ${p.name}`}
-                aria-current={i === activeIndex}
-                className={`h-1.5 rounded-full transition-all ${
-                  i === activeIndex ? "w-8 bg-white/80" : "w-1.5 bg-white/20 hover:bg-white/40"
-                }`}
-              />
-            ))}
-          </div>
+          <RealizationsCarousel />
         </MotionReveal>
       </Container>
     </section>
-  );
-}
-
-function ProductCard({ name, tag, line, desc, href, metric, accent }: Product) {
-  const isExternal = href.startsWith("http");
-  const accentMap = {
-    indigo: { bg: "bg-indigo-500/15", ring: "ring-indigo-400/30", text: "text-indigo-300" },
-    yellow: { bg: "bg-amber-400/15", ring: "ring-amber-300/30", text: "text-amber-300" },
-    emerald: { bg: "bg-emerald-500/15", ring: "ring-emerald-400/30", text: "text-emerald-300" },
-    sky: { bg: "bg-sky-500/15", ring: "ring-sky-400/30", text: "text-sky-300" },
-    violet: { bg: "bg-violet-500/15", ring: "ring-violet-400/30", text: "text-violet-300" },
-    // L'orange de la marque CuiBono (#FF5B1F), pour sa carte.
-    orange: { bg: "bg-orange-500/15", ring: "ring-orange-400/30", text: "text-orange-300" },
-    // Le marine de Scanotop (#22263e, teinte oklch 276) aux clartés des nuances 500, 400 et 300 de Tailwind.
-    marine: { bg: "bg-[oklch(58.5%_0.07_276)]/15", ring: "ring-[oklch(67.3%_0.065_276)]/30", text: "text-[oklch(78.5%_0.055_276)]" },
-  }[accent];
-
-  return (
-    <motion.a
-      href={href}
-      target={isExternal ? "_blank" : undefined}
-      rel={isExternal ? "noopener noreferrer" : undefined}
-      whileHover={{ y: -4 }}
-      transition={{ duration: 0.25, ease: EASE }}
-      className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.01] p-7 backdrop-blur transition-colors hover:border-white/20"
-    >
-      {/* glow */}
-      <div className={`pointer-events-none absolute -top-24 right-0 h-48 w-48 rounded-full ${accentMap.bg} blur-3xl opacity-60 transition-opacity group-hover:opacity-100`} />
-
-      <div className="flex items-center justify-between">
-        <span className={`inline-flex items-center justify-center rounded-full ${accentMap.bg} px-3 py-1 text-[11px] font-medium tracking-wide ${accentMap.text} ring-1 ${accentMap.ring}`}>
-          {tag}
-        </span>
-        {isExternal && (
-          <svg
-            viewBox="0 0 24 24"
-            className="h-4 w-4 text-white/40 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-          >
-            <path d="M7 17L17 7M9 7h8v8" />
-          </svg>
-        )}
-      </div>
-
-      <h3 className="mt-5 text-2xl font-semibold tracking-tight">{name}</h3>
-      {line && <p className="mt-2 text-sm font-medium text-white/85">{line}</p>}
-      <p className="mt-3 flex-1 text-sm leading-relaxed text-white/65">{desc}</p>
-
-      <div className="mt-6 flex items-end justify-between border-t border-white/10 pt-5">
-        {metric ? (
-          <div>
-            <div className="text-2xl font-semibold tracking-tight">{metric.value}</div>
-            <div className="mt-1 text-[11px] uppercase tracking-wide text-white/45">
-              {metric.label}
-            </div>
-          </div>
-        ) : (
-          <div />
-        )}
-        <div className="text-xs text-white/40 group-hover:text-white/70 transition-colors">
-          {isExternal ? "Visiter →" : "En savoir plus →"}
-        </div>
-      </div>
-    </motion.a>
   );
 }
 
@@ -703,15 +400,13 @@ function LinkedInBridge() {
             <div className="relative max-w-2xl">
               <div className="flex items-center gap-3">
                 <div className="grid h-10 w-10 place-items-center rounded-xl bg-[#0A66C2]/15 ring-1 ring-[#0A66C2]/40">
-                  <svg viewBox="0 0 24 24" className="h-5 w-5 text-[#70B5F9]" fill="currentColor">
-                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.063 2.063 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                  </svg>
+                  <LinkedInIcon className="h-5 w-5 text-[#70B5F9]" />
                 </div>
-                <div className="text-xs uppercase tracking-[0.22em] text-white/50">
+                <div className="text-xs uppercase tracking-[0.22em] text-white/55">
                   Aller plus loin
                 </div>
               </div>
-              <h3 className="mt-4 text-2xl font-semibold tracking-tight md:text-3xl">
+              <h3 className="mt-4 text-balance text-xl font-medium md:text-2xl">
                 Découvrez le détail des missions et de l&apos;expertise sur LinkedIn.
               </h3>
               <p className="mt-3 text-sm leading-relaxed text-white/65 md:text-base">
@@ -723,7 +418,7 @@ function LinkedInBridge() {
             <div className="relative shrink-0">
               <span className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-3 text-sm font-medium text-white/90 transition group-hover:bg-white/10">
                 Voir la page LinkedIn
-                <svg viewBox="0 0 24 24" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2">
+                <svg viewBox="0 0 24 24" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                   <path d="M7 17L17 7M9 7h8v8" />
                 </svg>
               </span>
@@ -742,22 +437,14 @@ function TicketSection() {
     <section id="ticket" className="mt-32 scroll-mt-24 md:mt-40">
       <Container>
         <MotionReveal>
-          <div className="mx-auto max-w-2xl text-center">
-            <div className="text-xs uppercase tracking-[0.22em] text-[hsl(var(--jbs-yellow))]/80">
-              Cadrage rapide
-            </div>
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-5xl">
-              Décrivez votre besoin en 30 secondes.
-            </h2>
-            <p className="mt-5 text-base leading-relaxed text-white/65">
-              Trois questions, un ticket clair, une prochaine étape. Idéal si vous voulez
-              avancer sans encore décrocher le téléphone.
-            </p>
-          </div>
+          <SectionHeading eyebrow="Cadrage rapide" title="Décrivez votre besoin en 30 secondes.">
+            Trois questions, un ticket clair, une prochaine étape. Idéal si vous voulez
+            avancer sans encore décrocher le téléphone.
+          </SectionHeading>
         </MotionReveal>
 
         <MotionReveal delay={0.1}>
-          <div className="mt-12 rounded-3xl border border-white/10 bg-white/[0.03] p-2 backdrop-blur md:p-3">
+          <div className="mx-auto mt-12 max-w-4xl rounded-3xl border border-white/10 bg-white/[0.03] p-2 backdrop-blur md:p-3">
             <ChatTicket recipientEmail={EMAIL} />
           </div>
         </MotionReveal>
@@ -769,11 +456,14 @@ function TicketSection() {
 /* ─────────────────────────────  CONTACT  ───────────────────────────── */
 
 function ContactSection() {
+  const footLink = "transition hover:text-white/80";
+  const outlineButton =
+    "inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-sm font-medium text-white/85 transition hover:bg-white/10";
   return (
     <section id="contact" className="mt-32 scroll-mt-24 pb-24 md:mt-40">
       <Container>
         <MotionReveal>
-          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.06] via-white/[0.02] to-white/[0.02] p-10 backdrop-blur md:p-14">
+          <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-white/[0.06] via-white/[0.02] to-white/[0.02] p-8 backdrop-blur sm:p-10 md:p-14">
             <div className="pointer-events-none absolute -top-32 -left-20 h-72 w-72 rounded-full bg-[hsl(var(--jbs-yellow))]/15 blur-3xl" />
             <div className="pointer-events-none absolute -bottom-32 right-0 h-72 w-72 rounded-full bg-[hsl(var(--jbs-blue))]/20 blur-3xl" />
 
@@ -781,10 +471,10 @@ function ContactSection() {
               <div className="text-xs uppercase tracking-[0.22em] text-[hsl(var(--jbs-yellow))]/80">
                 Contact
               </div>
-              <h2 className="mt-4 text-3xl font-semibold tracking-tight md:text-5xl">
+              <h2 className="mt-4 text-[1.75rem] font-medium leading-[1.15] md:text-[2.625rem]">
                 On en discute ?
               </h2>
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/70">
+              <p className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-white/70">
                 Un appel pour comprendre votre contexte et identifier si nous pouvons travailler
                 ensemble. Aucun engagement, juste une conversation utile.
               </p>
@@ -792,48 +482,38 @@ function ContactSection() {
               <div className="mt-9 flex flex-wrap gap-3">
                 <a
                   href={PHONE_HREF}
-                  className="group inline-flex items-center gap-2 rounded-xl bg-[hsl(var(--jbs-yellow))] px-6 py-3 text-sm font-semibold text-black shadow-[0_0_0_1px_rgba(251,191,36,0.4),0_20px_60px_-20px_rgba(251,191,36,0.5)] transition hover:brightness-95"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[hsl(var(--jbs-yellow))] px-6 py-3 text-sm font-semibold text-black shadow-[0_0_0_1px_rgba(251,191,36,0.4),0_20px_60px_-20px_rgba(251,191,36,0.5)] transition hover:brightness-95"
                 >
-                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
-                    <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24 11.36 11.36 0 003.57.57 1 1 0 011 1v3.5a1 1 0 01-1 1C10.85 21.01 2.99 13.15 2.99 3.5a1 1 0 011-1H7.5a1 1 0 011 1 11.36 11.36 0 00.57 3.57 1 1 0 01-.25 1.02l-2.2 2.2z" />
-                  </svg>
+                  <PhoneIcon />
                   {PHONE_DISPLAY}
                 </a>
-                <a
-                  href={`mailto:${EMAIL}`}
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-sm font-medium text-white/85 transition hover:bg-white/10"
-                >
-                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2">
+                <a href={`mailto:${EMAIL}`} className={outlineButton}>
+                  <svg viewBox="0 0 24 24" className="h-4 w-4 flex-none" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                     <path d="M4 4h16v16H4z" /><path d="M4 4l8 8 8-8" />
                   </svg>
                   {EMAIL}
                 </a>
-                <a
-                  href={LINKEDIN_COMPANY}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-6 py-3 text-sm font-medium text-white/85 transition hover:bg-white/10"
-                >
-                  <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor">
-                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.063 2.063 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
-                  </svg>
+                <a href={LINKEDIN_COMPANY} target="_blank" rel="noopener noreferrer" className={outlineButton}>
+                  <LinkedInIcon className="h-4 w-4 flex-none" />
                   Page LinkedIn
                 </a>
               </div>
 
-              <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-white/40 md:flex-row md:items-center md:justify-between">
-                <div>© {new Date().getFullYear()} Jungle.Block Solutions · Entreprise individuelle · SIREN 995 216 090 · Bayonne, France · Éditeur de <a href={CUIBONO_URL} target="_blank" rel="noopener noreferrer" className="hover:text-white/70 transition">CuiBono</a>, <a href={SCANOTOP_URL} target="_blank" rel="noopener noreferrer" className="hover:text-white/70 transition">Scanotop</a> et <a href={IMBRIN_URL} target="_blank" rel="noopener noreferrer" className="hover:text-white/70 transition">Imbrin Research</a></div>
-                <div className="flex flex-wrap gap-5">
-                  <a href="/mentions-legales" className="hover:text-white/70 transition">Mentions légales</a>
-                  <a href="/confidentialite" className="hover:text-white/70 transition">Confidentialité</a>
-                  <a href="/cgu" className="hover:text-white/70 transition">CGU</a>
+              <footer className="mt-14 border-t border-white/10 pt-6 text-xs text-white/55">
+                <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between md:gap-10">
+                  <div>© {new Date().getFullYear()} Jungle.Block Solutions · Entreprise individuelle · SIREN 995 216 090 · Bayonne, France · Éditeur de <a href={CUIBONO_URL} target="_blank" rel="noopener noreferrer" className={footLink}>CuiBono</a>, <a href={SCANOTOP_URL} target="_blank" rel="noopener noreferrer" className={footLink}>Scanotop</a> et <a href={IMBRIN_URL} target="_blank" rel="noopener noreferrer" className={footLink}>Imbrin Research</a></div>
+                  <div className="flex flex-none gap-5 whitespace-nowrap">
+                    <Link href="/mentions-legales" className={footLink}>Mentions légales</Link>
+                    <Link href="/confidentialite" className={footLink}>Confidentialité</Link>
+                    <Link href="/cgu" className={footLink}>CGU</Link>
+                  </div>
                 </div>
-              </div>
-              {/* Pour le client CuiBono qui lit CUIBONO sur son relevé. Rien sur Imbrin, qui a sa propre facturation. */}
-              <p className="mt-4 text-xs text-white/40">
-                CuiBono est édité par Jungle.Block Solutions, SIREN 995&nbsp;216&nbsp;090. Le libellé CUIBONO apparaît sur votre relevé.{" "}
-                <a href={CUIBONO_JURIDIQUE} target="_blank" rel="noopener noreferrer" className="underline decoration-white/20 underline-offset-2 hover:text-white/70 transition">www.cuibono.io/juridique</a>
-              </p>
+                {/* Pour le client CuiBono qui lit CUIBONO sur son relevé. Rien sur Imbrin, qui a sa propre facturation. */}
+                <p className="mt-4">
+                  CuiBono est édité par Jungle.Block Solutions, SIREN 995&nbsp;216&nbsp;090. Le libellé CUIBONO apparaît sur votre relevé.{" "}
+                  <a href={CUIBONO_JURIDIQUE} target="_blank" rel="noopener noreferrer" className="underline decoration-white/25 underline-offset-2 transition hover:text-white/80">www.cuibono.io/juridique</a>
+                </p>
+              </footer>
             </div>
           </div>
         </MotionReveal>

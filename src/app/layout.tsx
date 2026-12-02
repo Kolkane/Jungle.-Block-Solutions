@@ -1,10 +1,20 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Poppins } from "next/font/google";
 import "./globals.css";
 import ScrollProgress from "@/components/ScrollProgress";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 
-const SITE_URL = "https://jungleblocksolutions.com";
+// Poppins pour les titres, téléchargée à la construction et servie depuis ce domaine (aucun appel à Google côté visiteur).
+const poppins = Poppins({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  display: "swap",
+  variable: "--font-poppins",
+});
+
+// Le domaine nu redirige vers www : l'adresse canonique est celle qui répond en 200.
+const SITE_URL = "https://www.jungleblocksolutions.com";
 const SITE_NAME = "Jungle.Block Solutions";
 const TAGLINE = "Solutions sur-mesure pour dirigeants : audit, IA, automatisation";
 const DESCRIPTION =
@@ -50,23 +60,20 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     title: `${SITE_NAME} · ${TAGLINE}`,
     description: DESCRIPTION,
-    images: [
-      {
-        url: "/logo.png",
-        width: 512,
-        height: 512,
-        alt: SITE_NAME,
-      },
-    ],
+    // L'image de partage vient de opengraph-image.png (1200 x 630), dans ce dossier.
   },
   twitter: {
     card: "summary_large_image",
     title: `${SITE_NAME} · ${TAGLINE}`,
     description: DESCRIPTION,
-    images: ["/logo.png"],
   },
-  icons: { icon: "/favicon.png" },
+  icons: { icon: "/favicon.png", apple: "/apple-touch-icon.png" },
   category: "business",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#050816",
+  colorScheme: "dark",
 };
 
 const PERSON_JSONLD = {
@@ -284,7 +291,7 @@ const ALL_JSONLD = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr">
+    <html lang="fr" className={poppins.variable} data-scroll-behavior="smooth">
       <head>
         <Script
           src="https://www.agentable.fr/api/geo/972cc684-30a0-46f5-b903-43216420b22d/script"
